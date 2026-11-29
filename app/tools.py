@@ -135,9 +135,21 @@ def make_quiz(lecture: int) -> str:
 
     「第2回の確認問題を出して」のように、講義回を指定して復習したいときに使う。
     """
-    candidates = [entry for entry in load_glossary() if entry["lecture"] == lecture]
+    glossary = load_glossary()
+    candidates = [
+        entry for entry in glossary
+        if entry["lecture"] == lecture
+    ]
+
     if not candidates:
-        return f"第{lecture}回の用語が見つかりませんでした。"
+        available = sorted({entry["lecture"] for entry in glossary})
+        available_text = ", ".join(str(n) for n in available)
+
+        return (
+            f"第{lecture}回の用語が見つかりませんでした。"
+            f"利用可能な講義回: {available_text}。"
+            "利用可能な講義回から指定してください。"
+        )
 
     entry = random.choice(candidates)
     return json.dumps(
