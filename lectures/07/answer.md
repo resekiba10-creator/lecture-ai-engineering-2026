@@ -63,9 +63,9 @@
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
- Using model: us.amazon.nova-lite-v1:0
- Bedrock response: {"output": {"message": {"content": [{"text": "デプロイとは、アプリケーションやサービスを運用環境で稼働させるためのプロセスを指します。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 14, "outputTokens": 24, "totalTokens": 38, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
-  REPORT RequestId: 5624a7fa-0d92-4e09-82a0-ec493e5a86d7    Duration: 5884.77 ms       Billed Duration: 6173 ms        Memory Size: 128 MB     Max Memory Used: 92 MB  Init Duration: 288.07 ms
+2026-11-30T13:53:33.725000+00:00 2026/11/30/[$LATEST]feb15ff1e7a24a3eab313488f7ee960d Using model: us.amazon.nova-lite-v1:0
+2026-11-30T13:53:37.899000+00:00 2026/11/30/[$LATEST]feb15ff1e7a24a3eab313488f7ee960d Bedrock response: {"output": {"message": {"content": [{"text": "デプロイとは、アプリケーションやサービスを運用環境で稼働させるためのプロセスを指します。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 14, "outputTokens": 24, "totalTokens": 38, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-11-30T13:53:37.906000+00:00 2026/11/30/[$LATEST]feb15ff1e7a24a3eab313488f7ee960d REPORT RequestId: 5624a7fa-0d92-4e09-82a0-ec493e5a86d7    Duration: 5884.77 ms       Billed Duration: 6173 ms        Memory Size: 128 MB     Max Memory Used: 92 MB  Init Duration: 288.07 ms
 ```
 
 - 気づき・疑問：ログイン前のAPIは401を返し、ログイン後はチャットで回答を受け取れた。CloudWatch Logsで、1回の質問に使ったモデル、トークン数、Lambdaの実行時間を確認できた。
